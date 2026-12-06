@@ -1,6 +1,13 @@
 const ME = "Azbayar";
 const HER = "";
 const QUESTION = "Will you officially be mine?";
+const NTFY_TOPIC = "for-her-b95f606982bc";
+
+function notify(message) {
+  fetch("https://ntfy.sh/" + NTFY_TOPIC, { method: "POST", body: message }).catch(() => {});
+}
+
+notify("👀 She opened the page");
 
 const chapters = [
   {
@@ -67,6 +74,7 @@ const env = $("env");
 env.addEventListener("click", () => {
   if (env.classList.contains("open")) return;
   env.classList.add("open");
+  notify("💌 She opened the envelope");
   setTimeout(() => {
     current = 0;
     renderChapter();
@@ -193,7 +201,10 @@ $("letterPrev").addEventListener("click", () => {
   if (!typed) finishLetter();
   show("reasons");
 });
-letterNext.addEventListener("click", () => show("ask"));
+letterNext.addEventListener("click", () => {
+  notify("❓ She's looking at the question right now");
+  show("ask");
+});
 
 $("question").textContent = QUESTION;
 
@@ -204,6 +215,7 @@ let tries = 0;
 
 function runAway() {
   tries++;
+  notify(`🙈 She tried to press No (attempt ${tries})`);
   if (tries >= noLines.length) {
     noBtn.style.display = "none";
     $("noMsg").textContent = "Looks like there's only one answer left.";
@@ -260,6 +272,7 @@ yesBtn.addEventListener("click", () => {
     $("promises").appendChild(li);
   });
 
+  notify(`❤️ SHE SAID YES! (${formatDate(new Date())})`);
   show("yes");
   celebrate();
 });
@@ -484,4 +497,3 @@ function loop() {
     animating = false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
-}
