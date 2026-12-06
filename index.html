@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07040f">
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <div class="moon"></div>
+  <div class="city" id="city"></div>
+
+  <main>
+    <section class="scene on intro" id="intro">
+      <p class="kicker">hey, you</p>
+      <h1 id="introTitle">I wrote you something</h1>
+      <button class="env" id="env" aria-label="Open the letter">
+        <div class="back"></div>
+        <div class="flap"></div>
+        <div class="letter">open me</div>
+        <div class="front"><span id="envName">For you</span></div>
+        <div class="seal">
+          <svg width="26" height="24" viewBox="0 0 32 29"><path d="M16 29 3 16A8 8 0 0 1 16 5a8 8 0 0 1 13 11z" fill="#8a1240"/></svg>
+        </div>
+      </button>
+      <p class="hint">tap the envelope</p>
+    </section>
+
+    <section class="scene" id="story">
+      <div class="paper chap">
+        <div class="when" id="chapWhen"></div>
+        <h2 id="chapTitle"></h2>
+        <p id="chapText"></p>
+        <div class="row">
+          <button class="btn ghost" id="chapPrev">Back</button>
+          <div class="dots" id="chapDots"></div>
+          <button class="btn" id="chapNext">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="reasons">
+      <h2 class="light-title">A few things I love about you</h2>
+      <p class="count" id="reasonCount">tap each heart</p>
+      <div class="grid" id="reasonGrid"></div>
+      <div class="row">
+        <button class="btn ghost light" id="reasonPrev">Back</button>
+        <button class="btn" id="reasonNext">Keep going</button>
+      </div>
+    </section>
+
+    <section class="scene" id="letter">
+      <div class="paper lined">
+        <div class="hand" id="letterBody"></div>
+        <div class="hand sign" id="letterSign"></div>
+        <div class="row">
+          <button class="btn ghost" id="letterPrev">Back</button>
+          <button class="btn" id="letterNext">One more thing</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene ask" id="ask">
+      <p class="kicker">so I'll just ask...</p>
+      <h1 id="question"></h1>
+      <div class="arena" id="arena">
+        <button class="btn big" id="yesBtn">Yes</button>
+        <button class="btn ghost light" id="noBtn">No</button>
+      </div>
+      <p class="no-msg" id="noMsg"></p>
+    </section>
+
+    <section class="scene" id="yes">
+      <div class="paper cert">
+        <div class="hand top">officially us</div>
+        <div class="names" id="names"></div>
+        <div class="small">together since</div>
+        <div class="stamp" id="stamp"></div>
+        <div class="day" id="dayCount">Day 1</div>
+        <div class="milestones">first text · 16 November<br>first date · 6 December</div>
+        <div class="small">my promises to you</div>
+        <ul id="promises"></ul>
+        <div class="row center"><button class="btn ghost" id="again">Read it all again</button></div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
